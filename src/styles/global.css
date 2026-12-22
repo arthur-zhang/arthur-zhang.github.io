@@ -1,3 +1,27 @@
+@font-face {
+  font-family: 'Dank Mono';
+  src: url('/fonts/dank-mono/DankMono-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dank Mono';
+  src: url('/fonts/dank-mono/DankMono-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Dank Mono';
+  src: url('/fonts/dank-mono/DankMono-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
   --bg: #fafaf9;
   --bg-elevated: #ffffff;
@@ -13,10 +37,8 @@
   --radius: 10px;
   --radius-sm: 6px;
   --max-width: 760px;
-  --font-sans: 'Inter Variable', 'LXGW WenKai Screen', -apple-system, BlinkMacSystemFont,
-    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --font-mono: 'JetBrains Mono Variable', 'LXGW WenKai Screen', ui-monospace, SFMono-Regular,
-    Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'Dank Mono', 'FZSongIII-Z05', "Songti SC", "STSong", "Noto Serif SC", serif;
+  --font-mono: 'Dank Mono', 'FZSongIII-Z05', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 html[data-theme="dark"] {
@@ -43,7 +65,6 @@ html {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -365,8 +386,9 @@ main {
 
 /* Prose */
 .prose {
-  font-size: 1.03rem;
-  line-height: 1.88;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
   color: var(--text);
   overflow-wrap: break-word;
 }
