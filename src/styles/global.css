@@ -923,6 +923,10 @@ html[data-theme="dark"] .prose mark {
   color: var(--text);
 }
 
+.prose :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
 /* Enhanced Code Block */
 .code-block {
   margin: 1.5em 0;

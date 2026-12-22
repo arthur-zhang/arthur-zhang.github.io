@@ -169,7 +169,7 @@ const isAbout = pathname.startsWith('/about');
           <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
         </svg>
         <input
-          type="search"
+          type="text"
           class="cmd-input"
           id="cmd-input"
           placeholder="搜索文章、分类或页面…"
@@ -337,7 +337,10 @@ const isAbout = pathname.startsWith('/about');
             return;
           }
           if (!dialog.open) return;
-          if (e.key === 'ArrowDown') {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            dialog.close();
+          } else if (e.key === 'ArrowDown') {
             e.preventDefault();
             updateSelection(activeIndex + 1);
           } else if (e.key === 'ArrowUp') {
