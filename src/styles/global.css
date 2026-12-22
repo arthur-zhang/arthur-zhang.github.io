@@ -13,8 +13,10 @@
   --radius: 10px;
   --radius-sm: 6px;
   --max-width: 760px;
-  --font-sans: 'Victor Mono', 'Source Han Serif CN', "Songti SC", "STSong", "Noto Serif SC", serif;
-  --font-mono: 'Victor Mono', 'Source Han Serif CN', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Inter Variable', 'LXGW WenKai Screen', -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'LXGW WenKai Screen', ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
 }
 
 html[data-theme="dark"] {
@@ -41,6 +43,7 @@ html {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -362,9 +365,8 @@ main {
 
 /* Prose */
 .prose {
-  font-size: 1.05rem;
-  line-height: 1.9;
-  letter-spacing: 0.01em;
+  font-size: 1.03rem;
+  line-height: 1.88;
   color: var(--text);
   overflow-wrap: break-word;
 }

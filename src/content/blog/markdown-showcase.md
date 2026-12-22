@@ -6,7 +6,7 @@ categories:
 description: "集中展示标题层级、中英文混排、代码高亮、表格、任务列表、引用、脚注与图片等常见 Markdown 格式的渲染效果。"
 ---
 
-这是一篇用来预览字体与 Markdown 排版效果的占位文章[^1]。当前站点的字体组合全部为开源字体：**Victor Mono**（英文、数字与代码，MIT / OFL）+ **思源宋体 CN**（中文正文，`Source Han Serif CN`，SIL OFL 1.1）。
+这是一篇用来预览字体与 Markdown 排版效果的占位文章[^1]。当前站点的字体组合为：**Inter Variable**（英文与数字）、**霞鹜文楷屏幕阅读版**（中文正文）以及 **JetBrains Mono Variable**（代码）。
 
 ## 文本与行内样式
 
@@ -50,7 +50,7 @@ description: "集中展示标题层级、中英文混排、代码高亮、表格
 
 - [x] 将域名解析迁移至 Cloudflare DNS 并绑定 GitHub Pages
 - [x] 从 Hexo 升级至 Astro 7 + GitHub Actions 自动部署
-- [x] 更换为开源字体 Victor Mono + 思源宋体 CN（Source Han Serif CN）
+- [x] 更换 Inter + 霞鹜文楷 + JetBrains Mono 字体组合
 - [ ] 删除本篇示例文章，开始写第一篇新内容
 
 ## 引用块
@@ -114,10 +114,9 @@ permissions:
 ### Diff
 
 ```diff
-- font-family: 'Dank Mono', 'FZSongIII-Z05', serif;
-- font-mono: 'Dank Mono', 'FZSongIII-Z05', monospace;
-+ font-family: 'Victor Mono', 'Source Han Serif CN', serif;
-+ font-mono: 'Victor Mono', 'Source Han Serif CN', monospace;
+- font-family: -apple-system, "PingFang SC", sans-serif;
++ font-family: 'Inter Variable', 'LXGW WenKai Screen', sans-serif;
++ font-mono: 'JetBrains Mono Variable', 'LXGW WenKai Screen', monospace;
 ```
 
 ## 表格
