@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'Arthur Blog',
     description: '记录数据库、网络、JVM 与线上系统排障的思考与实践。',
-    site: context.site ?? 'https://agent-internal.ohmyzz.top',
+    site: context.site ?? 'https://blogs.ohmyzz.top',
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,

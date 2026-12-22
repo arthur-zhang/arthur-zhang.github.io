@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://agent-internal.ohmyzz.top',
+  site: 'https://blogs.ohmyzz.top',
   integrations: [sitemap()],
   build: {
     inlineStylesheets: 'always',
