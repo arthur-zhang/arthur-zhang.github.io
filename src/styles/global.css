@@ -13,10 +13,10 @@
   --radius: 10px;
   --radius-sm: 6px;
   --max-width: 760px;
-  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
-    "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
+  --font-sans: 'Inter Variable', 'LXGW WenKai Screen', -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'LXGW WenKai Screen', ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
 }
 
 html[data-theme="dark"] {
@@ -43,6 +43,7 @@ html {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -364,8 +365,8 @@ main {
 
 /* Prose */
 .prose {
-  font-size: 1rem;
-  line-height: 1.85;
+  font-size: 1.03rem;
+  line-height: 1.88;
   color: var(--text);
   overflow-wrap: break-word;
 }
@@ -419,6 +420,131 @@ main {
 
 .prose blockquote p:last-child {
   margin-bottom: 0;
+}
+
+.prose blockquote blockquote {
+  margin: 0.9em 0 0;
+  border-left-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: color-mix(in srgb, var(--bg-elevated) 60%, var(--bg-subtle));
+}
+
+.prose ul.contains-task-list {
+  list-style: none;
+  padding-left: 0.4em;
+}
+
+.prose li.task-list-item {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.prose li.task-list-item input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  transform: translateY(2px);
+  flex-shrink: 0;
+}
+
+.prose kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  box-shadow: 0 1px 0 var(--border);
+}
+
+.prose mark {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(250, 204, 21, 0.32);
+  color: inherit;
+}
+
+html[data-theme="dark"] .prose mark {
+  background: rgba(250, 204, 21, 0.22);
+}
+
+.prose del {
+  color: var(--text-muted);
+  text-decoration-color: color-mix(in srgb, var(--text-muted) 70%, transparent);
+}
+
+.prose details {
+  margin: 1.4em 0;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+}
+
+.prose details summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.prose details[open] summary {
+  margin-bottom: 10px;
+}
+
+.prose figure {
+  margin: 1.6em 0;
+}
+
+.prose figcaption,
+.prose img + em,
+.prose p:has(> img) + p > em:only-child {
+  display: block;
+  margin-top: -0.9em;
+  text-align: center;
+  font-size: 0.86rem;
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+.prose .footnotes {
+  margin-top: 2.5em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.prose .footnotes ol {
+  padding-left: 1.4em;
+  margin-bottom: 0;
+}
+
+.prose .footnotes li {
+  margin: 0.45em 0;
+}
+
+.prose sup a[data-footnote-ref],
+.prose a[data-footnote-backref] {
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  padding: 0 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .prose img {

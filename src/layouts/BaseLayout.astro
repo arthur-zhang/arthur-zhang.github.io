@@ -1,4 +1,6 @@
 ---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
 
 interface Props {
@@ -29,6 +31,11 @@ const isAbout = pathname.startsWith('/about');
     <meta name="description" content={description} />
     <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-webfont@1.7.0/lxgwwenkaiscreen.css"
+    />
     <link
       rel="alternate"
       type="application/rss+xml"
