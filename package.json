@@ -1,20 +1,16 @@
 {
-  "name": "hexo-site",
-  "version": "0.0.0",
-  "private": true,
-  "hexo": {
-    "version": "3.5.0"
+  "name": "arthur-blog",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
   },
   "dependencies": {
-    "hexo": "^3.5.0",
-    "hexo-deployer-git": "0.0.4",
-    "hexo-generator-archive": "^0.1.2",
-    "hexo-generator-category": "^0.1.2",
-    "hexo-generator-index": "^0.1.2",
-    "hexo-generator-tag": "^0.1.1",
-    "hexo-renderer-ejs": "^0.1.1",
-    "hexo-renderer-marked": "^0.2.11",
-    "hexo-renderer-stylus": "^0.2.0",
-    "hexo-server": "^0.1.2"
+    "astro": "^7.5.3",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8"
   }
 }

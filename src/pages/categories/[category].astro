@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getCategoryCounts, getExcerpt, getSortedPosts, type BlogPost } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  const categories = getCategoryCounts(posts);
+  return categories.map(({ name }) => ({
+    params: { category: name },
+    props: {
+      categoryName: name,
+      posts: posts.filter((post) => post.data.categories.includes(name)),
+    },
+  }));
+}
+
+interface Props {
+  categoryName: string;
+  posts: BlogPost[];
+}
+
+const { categoryName, posts } = Astro.props;
+---
+
+<BaseLayout title={`分类：${categoryName}`} description={`${categoryName} 分类下的文章列表`}>
+  <header class="page-header">
+    <h1>{categoryName}</h1>
+    <p>该分类下共有 {posts.length} 篇文章 · <a href="/categories/">返回全部分类</a></p>
+  </header>
+
+  <section class="post-list">
+    {posts.map((post) => (
+      <article class="post-card">
+        <div class="post-meta">
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        </div>
+        <h2>
+          <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+        </h2>
+        <p class="post-excerpt">{getExcerpt(post)}</p>
+      </article>
+    ))}
+  </section>
+</BaseLayout>

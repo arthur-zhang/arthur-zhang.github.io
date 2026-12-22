@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, getSortedPosts, type BlogPost } from '../utils/posts';
+
+const posts = await getSortedPosts();
+const grouped = new Map<number, BlogPost[]>();
+for (const post of posts) {
+  const year = post.data.date.getUTCFullYear();
+  const list = grouped.get(year) ?? [];
+  list.push(post);
+  grouped.set(year, list);
+}
+const years = Array.from(grouped.entries()).sort((a, b) => b[0] - a[0]);
+---
+
+<BaseLayout title="归档" description="按年份归档浏览 Arthur Blog 全部文章">
+  <header class="page-header">
+    <h1>归档</h1>
+    <p>共计 {posts.length} 篇文章</p>
+  </header>
+
+  {years.map(([year, items]) => (
+    <section class="archive-year">
+      <h2>
+        {year}
+        <span>{items.length} 篇</span>
+      </h2>
+      <ul class="archive-list">
+        {items.map((post) => (
+          <li class="archive-item">
+            <span class="archive-date">{formatDate(post.data.date)}</span>
+            <a class="archive-link" href={`/posts/${post.id}/`}>{post.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</BaseLayout>

@@ -1,0 +1,80 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getExcerpt, getSortedPosts, type BlogPost } from '../../utils/posts';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  return posts.map((post, index) => ({
+    params: { id: post.id },
+    props: {
+      post,
+      prevPost: index < posts.length - 1 ? posts[index + 1] : null,
+      nextPost: index > 0 ? posts[index - 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  post: BlogPost;
+  prevPost: BlogPost | null;
+  nextPost: BlogPost | null;
+}
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(post);
+const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const description = getExcerpt(post, 160);
+---
+
+<BaseLayout title={post.data.title} description={description}>
+  <article>
+    <header class="article-header">
+      <h1>{post.data.title}</h1>
+      <div class="post-meta">
+        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+        {post.data.categories.map((cat) => (
+          <a class="badge" href={`/categories/${encodeURIComponent(cat)}/`}>{cat}</a>
+        ))}
+      </div>
+    </header>
+
+    {tocHeadings.length >= 2 && (
+      <details class="toc" open>
+        <summary>目录</summary>
+        <ul>
+          {tocHeadings.map((h) => (
+            <li class={`depth-${h.depth}`}>
+              <a href={`#${h.slug}`}>{h.text}</a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    )}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+
+  {(prevPost || nextPost) && (
+    <nav class="post-nav" aria-label="相邻文章">
+      {prevPost ? (
+        <a class="post-nav-item prev" href={`/posts/${prevPost.id}/`}>
+          <span class="post-nav-label">← 上一篇</span>
+          <span class="post-nav-title">{prevPost.data.title}</span>
+        </a>
+      ) : (
+        <div />
+      )}
+      {nextPost ? (
+        <a class="post-nav-item next" href={`/posts/${nextPost.id}/`}>
+          <span class="post-nav-label">下一篇 →</span>
+          <span class="post-nav-title">{nextPost.data.title}</span>
+        </a>
+      ) : (
+        <div />
+      )}
+    </nav>
+  )}
+</BaseLayout>
