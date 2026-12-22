@@ -16,7 +16,7 @@ const years = Array.from(grouped.entries()).sort((a, b) => b[0] - a[0]);
 <BaseLayout title="归档" description="按年份归档浏览 Arthur Blog 全部文章">
   <header class="page-header">
     <h1>归档</h1>
-    <p>共计 {posts.length} 篇文章</p>
+    <p class="tabular">共计 {posts.length} 篇文章</p>
   </header>
 
   {years.map(([year, items]) => (

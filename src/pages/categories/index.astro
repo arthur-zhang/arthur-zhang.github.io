@@ -9,15 +9,19 @@ const categories = getCategoryCounts(posts);
 <BaseLayout title="分类" description="按分类浏览 Arthur Blog 文章">
   <header class="page-header">
     <h1>分类</h1>
-    <p>共 {categories.length} 个分类</p>
+    <p class="tabular">共 {categories.length} 个分类，{posts.length} 篇文章</p>
   </header>
 
-  <div class="category-grid">
-    {categories.map((cat) => (
-      <a class="category-card" href={`/categories/${encodeURIComponent(cat.name)}/`}>
-        <strong>{cat.name}</strong>
-        <span>{cat.count} 篇</span>
-      </a>
-    ))}
-  </div>
+  {categories.length > 0 ? (
+    <div class="category-grid">
+      {categories.map((cat) => (
+        <a class="category-card" href={`/categories/${encodeURIComponent(cat.name)}/`}>
+          <strong>{cat.name}</strong>
+          <span>{cat.count} 篇</span>
+        </a>
+      ))}
+    </div>
+  ) : (
+    <p style="color: var(--text-secondary);">暂无分类，<a href="/">返回首页</a>。</p>
+  )}
 </BaseLayout>

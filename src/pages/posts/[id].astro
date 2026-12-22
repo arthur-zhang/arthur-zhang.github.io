@@ -1,7 +1,13 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatDate, getExcerpt, getSortedPosts, type BlogPost } from '../../utils/posts';
+import {
+  formatDate,
+  getExcerpt,
+  getReadingStats,
+  getSortedPosts,
+  type BlogPost,
+} from '../../utils/posts';
 
 export async function getStaticPaths() {
   const posts = await getSortedPosts();
@@ -23,25 +29,98 @@ interface Props {
 
 const { post, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(post);
-const tocHeadings = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const tocHeadings = headings.filter(
+  (h) => h.depth >= 2 && h.depth <= 3 && h.slug !== 'footnote-label'
+);
+const hasToc = tocHeadings.length >= 2;
 const description = getExcerpt(post, 160);
+const stats = getReadingStats(post.body ?? '');
 ---
 
-<BaseLayout title={post.data.title} description={description}>
-  <article>
-    <header class="article-header">
-      <h1>{post.data.title}</h1>
-      <div class="post-meta">
-        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-        {post.data.categories.map((cat) => (
-          <a class="badge" href={`/categories/${encodeURIComponent(cat)}/`}>{cat}</a>
-        ))}
-      </div>
-    </header>
+<BaseLayout title={post.data.title} description={description} wide={hasToc} readingProgress>
+  <div class:list={['article-layout', { 'article-layout--with-toc': hasToc }]}>
+    <article class="article-main">
+      <a class="back-link" href="/">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <span>返回文章列表</span>
+      </a>
 
-    {tocHeadings.length >= 2 && (
-      <details class="toc" open>
-        <summary>目录</summary>
+      <header class="article-header">
+        <h1>{post.data.title}</h1>
+        {post.data.description && (
+          <p class="article-desc">{post.data.description}</p>
+        )}
+        <div class="post-meta">
+          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span>约 {stats.words} 字</span>
+          <span class="dot-sep" aria-hidden="true">·</span>
+          <span>阅读约 {stats.minutes} 分钟</span>
+          {post.data.categories.map((cat) => (
+            <a class="badge" href={`/categories/${encodeURIComponent(cat)}/`}>{cat}</a>
+          ))}
+        </div>
+      </header>
+
+      {hasToc && (
+        <details class="toc-mobile">
+          <summary>
+            <span>目录（{tocHeadings.length} 节）</span>
+            <svg class="toc-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <ul>
+            {tocHeadings.map((h) => (
+              <li class={`depth-${h.depth}`}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {(prevPost || nextPost) && (
+        <nav class="post-nav" aria-label="相邻文章">
+          {prevPost ? (
+            <a class="post-nav-item prev" href={`/posts/${prevPost.id}/`}>
+              <span class="post-nav-label">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                <span>上一篇</span>
+              </span>
+              <span class="post-nav-title">{prevPost.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+          {nextPost ? (
+            <a class="post-nav-item next" href={`/posts/${nextPost.id}/`}>
+              <span class="post-nav-label">
+                <span>下一篇</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </span>
+              <span class="post-nav-title">{nextPost.data.title}</span>
+            </a>
+          ) : (
+            <div />
+          )}
+        </nav>
+      )}
+    </article>
+
+    {hasToc && (
+      <aside class="toc-aside" aria-label="文章目录">
+        <p class="toc-aside-title">目录</p>
         <ul>
           {tocHeadings.map((h) => (
             <li class={`depth-${h.depth}`}>
@@ -49,32 +128,7 @@ const description = getExcerpt(post, 160);
             </li>
           ))}
         </ul>
-      </details>
+      </aside>
     )}
-
-    <div class="prose">
-      <Content />
-    </div>
-  </article>
-
-  {(prevPost || nextPost) && (
-    <nav class="post-nav" aria-label="相邻文章">
-      {prevPost ? (
-        <a class="post-nav-item prev" href={`/posts/${prevPost.id}/`}>
-          <span class="post-nav-label">← 上一篇</span>
-          <span class="post-nav-title">{prevPost.data.title}</span>
-        </a>
-      ) : (
-        <div />
-      )}
-      {nextPost ? (
-        <a class="post-nav-item next" href={`/posts/${nextPost.id}/`}>
-          <span class="post-nav-label">下一篇 →</span>
-          <span class="post-nav-title">{nextPost.data.title}</span>
-        </a>
-      ) : (
-        <div />
-      )}
-    </nav>
-  )}
+  </div>
 </BaseLayout>

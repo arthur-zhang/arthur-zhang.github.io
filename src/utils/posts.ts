@@ -26,6 +26,27 @@ export function formatDate(date: Date): string {
   return `${y}-${m}-${d}`;
 }
 
+export function getReadingStats(body: string): { words: number; minutes: number } {
+  const stripped = body
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[#>*_~|:-]+/g, ' ');
+
+  const cjkMatches = stripped.match(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g);
+  const cjkCount = cjkMatches ? cjkMatches.length : 0;
+
+  const nonCjk = stripped.replace(/[\u4e00-\u9fff\u3400-\u4dbf\uf900-\ufaff]/g, ' ');
+  const latinMatches = nonCjk.match(/[A-Za-z0-9_]+/g);
+  const latinWords = latinMatches ? latinMatches.length : 0;
+
+  const words = cjkCount + latinWords;
+  const minutes = Math.max(1, Math.ceil(cjkCount / 350 + latinWords / 220));
+  return { words, minutes };
+}
+
 export function getExcerpt(post: BlogPost, maxLength = 140): string {
   if (post.data.description) {
     return post.data.description;

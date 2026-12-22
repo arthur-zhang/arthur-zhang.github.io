@@ -1,6 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatDate, getCategoryCounts, getExcerpt, getSortedPosts } from '../utils/posts';
+import {
+  formatDate,
+  getCategoryCounts,
+  getExcerpt,
+  getReadingStats,
+  getSortedPosts,
+} from '../utils/posts';
 
 const posts = await getSortedPosts();
 const categories = getCategoryCounts(posts);
@@ -12,12 +18,12 @@ const categories = getCategoryCounts(posts);
     <p>记录数据库、网络、JVM 与线上系统排障的思考与实践。</p>
     <div class="hero-stats">
       <span>共 {posts.length} 篇文章</span>
-      <span>·</span>
+      <span class="dot-sep" aria-hidden="true">·</span>
       <span>{categories.length} 个分类</span>
     </div>
   </section>
 
-  {categories.length > 0 && (
+  {categories.length > 1 && (
     <div class="pills" aria-label="分类筛选">
       {categories.map((cat) => (
         <a class="pill" href={`/categories/${encodeURIComponent(cat.name)}/`}>
@@ -29,19 +35,24 @@ const categories = getCategoryCounts(posts);
   )}
 
   <section class="post-list" aria-label="文章列表">
-    {posts.map((post) => (
-      <article class="post-card">
-        <div class="post-meta">
-          <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-          {post.data.categories.map((cat) => (
-            <a class="badge" href={`/categories/${encodeURIComponent(cat)}/`}>{cat}</a>
-          ))}
-        </div>
-        <h2>
-          <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-        </h2>
-        <p class="post-excerpt">{getExcerpt(post)}</p>
-      </article>
-    ))}
+    {posts.map((post) => {
+      const stats = getReadingStats(post.body ?? '');
+      return (
+        <article class="post-row">
+          <div class="post-meta">
+            <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            <span class="dot-sep" aria-hidden="true">·</span>
+            <span>约 {stats.minutes} 分钟</span>
+            {post.data.categories.map((cat) => (
+              <a class="badge" href={`/categories/${encodeURIComponent(cat)}/`}>{cat}</a>
+            ))}
+          </div>
+          <h2 class="post-row-title">
+            <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+          </h2>
+          <p class="post-excerpt">{getExcerpt(post)}</p>
+        </article>
+      );
+    })}
   </section>
 </BaseLayout>
